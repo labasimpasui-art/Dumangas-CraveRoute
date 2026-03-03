@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dumangas CraveRoute</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #dfe6f3;
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.app {
+  width: 390px;
+  max-width: 100%;
+  background: #f4f6fb;
+  border-radius: 25px;
+  padding: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+h1 {
+  text-align: center;
+  font-size: 24px;
+  margin-bottom: 5px;
+}
+
+h2 {
+  text-align: center;
+  font-size: 16px;
+  color: gray;
+  margin-bottom: 15px;
+}
+
+.search-container {
+  display: flex;
+  margin-top: 0px; 
+}
+
+.search-container input {
+  flex: 1;
+  padding: 3px;
+  border-radius: 20px 0 0 20px;
+  border: 1px solid #ccc;
+  outline: none;
+}
+
+.search-container button {
+  padding: 10px 15px;
+  border-radius: 0 20px 20px 0;
+  border: none;
+  background: #2d5cff;
+  color: white;
+  cursor: pointer;
+}
+.category-container {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.category-btn {
+  padding: 5px 10px;
+  margin-top: 10px;
+  border-radius: 20px;
+  border: none;
+  background: #e0e0e0;
+  cursor: pointer;
+}
+
+.category-btn.active {
+  background: #2d5cff;
+  color: white;
+}
+
+.card {
+  background: white;
+  padding: 15px;
+  border-radius: 20px;
+  margin-top: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;          
+  object-fit: cover;      
+  border-radius: 15px;
+  display: block;
+}
+
+.card h3{
+  margin-top: 15px;
+  font-size: 18px;
+}
+
+.details {
+  display: none;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+.details-btn {
+  width: 100%;
+  padding: 12px;
+  margin-top: 15px;
+  border-radius: 25px;
+  border: none;
+  background: #5a9bd6;
+  color: white;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<h2>Find. Crave. Go.</h2>
+<h1>Dumangas CraveRoute</h1>
+
+
+<div class="search-container">
+  <input type="text" id="searchInput" placeholder="Search..." onkeyup="searchPlace()">
+  <button onclick="searchPlace()">🔎</button>
+</div>
+
+<div class="category-container">
+  <button class="category-btn active" onclick="filterCategory('all', this)">All</button>
+  <button class="category-btn" onclick="filterCategory('dining', this)">Dining</button>
+  <button class="category-btn" onclick="filterCategory('seafood', this)">Seafood</button>
+  <button class="category-btn" onclick="filterCategory('cafe', this)">Cafe</button>
+  <button class="category-btn" onclick="filterCategory('snack', this)">Snack</button>
+</div>
+
+
+<div class="card seafood">
+  <img src="Jobiboss.jpg" alt="Jobiboss Seafood">
+  <h3>Jobiboss Seafood Restaurant</h3>
+
+  <div class="details">
+    <p><b>Location:</b> Sitio Lacaran, Brgy. Ermita Dumangas Iloilo</p>
+    <p>Savor fresh grilled seafood with authentic Ilonggo flavors.</p>
+    <p>⭐ 4.2</p>
+  </div>
+
+  <button class="details-btn" onclick="toggleDetails(this)">See More Details</button>
+</div>
+
+<div class="card dining">
+  <img src="CostaBuena.jpg" alt="Costa Buena an Events Place">
+  <h3>Costa Buena Restaurant</h3>
+
+  <div class="details">
+    <p><b>Location:</b> Brgy. Sapao, Dumangas Iloilo</p>
+    <p>Costa Buena in Dumangas is a cozy restaurant and event venue offering Filipino, Italian, and seafood dishes with scenic views.</p>
+    <p>⭐ 4.2</p>
+  </div>
+
+  <button class="details-btn" onclick="toggleDetails(this)">See More Details</button>
+</div>
+
+<div class="card seafood">
+  <img src="Deorios.jpg" alt="Deorios Seafood Restaurant">
+  <h3>Deorios Seafood Restaurant</h3>
+
+  <div class="details">
+    <p><b>Location:</b> Brgy. Paloc Sool Dumangas Iloilo</p>
+    <p>Delicious seafood dishes cooked fresh daily with traditional Ilonggo taste.</p>
+    <p>⭐ 4.3</p>
+  </div>
+
+  <button class="details-btn" onclick="toggleDetails(this)">See More Details</button>
+</div>
+
+<div class="card cafe">
+  <img src="Curvus.jpg" alt="Curvus Cafe">
+  <h3>Curvus Cafe</h3>
+
+  <div class="details">
+    <p><b>Location:</b> Sitio Bool, Brgy Sapao, Dumangas Iloilo </p>
+    <p>A cozy cafe perfect for coffee lovers and small gatherings.</p>
+    <p>⭐ 4.3</p>
+  </div>
+
+  <button class="details-btn" onclick="toggleDetails(this)">See More Details</button>
+</div>
+
+<div class="card dining">
+  <img src="Lacaran.jpg" alt="Lacaran Thai &Filipino Restaurant">
+  <h3>Lacaran Thai &Filipino Restaurant</h3>
+
+  <div class="details">
+    <p><b>Location:</b> Sitio Bool, Brgy Sapao, Dumangas Iloilo </p>
+    <p>A seaside restaurant in Dumangas offering a blend of Thai and Filipino dishes with a relaxed coastal ambiance.</p>
+    <p>⭐ 4.3</p>
+  </div>
+
+  <button class="details-btn" onclick="toggleDetails(this)">See More Details</button>
+</div>
+
+<div class="card  snack">
+  <img src="Odakee.jpg" alt="A&R Odakee Snack House">
+  <h3>A&R Odakee Snack House</h3>
+
+  <div class="details">
+    <p><b>Location:</b> Burgos St. , Aurora Del Pillar, Dumangas Iloilo </p>
+    <p>Serves affordable snacks, meals, and drinks in a casual, relaxed setting.</p>
+    <p>⭐ 4.4</p>
+  </div>
+
+  <button class="details-btn" onclick="toggleDetails(this)">See More Details</button>
+</div>
+
+<div class="card snack">
+  <img src="Ice&Bites.jpg" alt="Ice & Bites Snack House">
+  <h3>Ice & Bites Snack House</h3>
+
+  <div class="details">
+    <p><b>Location:</b> JM Basa St., Lopez Jaena, Dumangas, Iloilo, Philippines</p>
+    <p>A casual local eatery in Dumangas serving snacks, ice treats, pizza, and light bites in a laid‑back setting.</p>
+    <p>⭐ 4.2</p>
+  </div>
+
+  <button class="details-btn" onclick="toggleDetails(this)">See More Details</button>
+</div>
+</div>
+
+</div>
+
+<script>
+
+function toggleDetails(button) {
+  const details = button.parentElement.querySelector(".details");
+
+  if (details.style.display === "block") {
+    details.style.display = "none";
+    button.innerText = "See More Details";
+  } else {
+    details.style.display = "block";
+    button.innerText = "See Less Details";
+  }
+}
+
+function searchPlace() {
+  let input = document.getElementById("searchInput").value.toLowerCase();
+  let cards = document.getElementsByClassName("card");
+
+  for (let i = 0; i < cards.length; i++) {
+    let text = cards[i].innerText.toLowerCase();
+    if (text.includes(input)) {
+      cards[i].classList.remove("hidden");
+    } else {
+      cards[i].classList.add("hidden");
+    }
+  }
+}
+
+function filterCategory(category, btn) {
+  let cards = document.getElementsByClassName("card");
+  let buttons = document.getElementsByClassName("category-btn");
+
+  for (let b of buttons) {
+    b.classList.remove("active");
+  }
+  btn.classList.add("active");
+
+  for (let i = 0; i < cards.length; i++) {
+    if (category === "all") {
+      cards[i].classList.remove("hidden");
+    } else if (cards[i].classList.contains(category)) {
+      cards[i].classList.remove("hidden");
+    } else {
+      cards[i].classList.add("hidden");
+    }
+  }
+}
+
+</script>
+
+</body>
+</html>
